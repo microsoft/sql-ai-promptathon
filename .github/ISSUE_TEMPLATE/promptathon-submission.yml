@@ -48,4 +48,12 @@ body:
           value: yes
         - label: No, the agent did not complete the mission or goal.
           value: no
+  - type: textarea
+    id: bonus-work
+    attributes:
+      label: Bonus work
+      description: Did you go over and beyond? Share any extra work, optimizations, or enhancements you implemented.
+      placeholder: Describe any bonus features, improvements, or additional work you completed beyond the core mission.
+    validations:
+      required: false
     

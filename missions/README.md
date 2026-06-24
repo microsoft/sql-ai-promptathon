@@ -14,7 +14,7 @@ You set one overarching goal, work with the agent across several turns, and subm
 
 ## A note on the tools
 
-The SQL MCP server exposes one table per entity, and `read_records` does not perform SQL joins, so you follow a relationship by matching ids across reads and aggregates. Treat the SQL MCP tools as your required interface to the data: a strong submission shows those tool calls. The container also ships Python (pandas, numpy, matplotlib) with notebook support, so you can merge, model, and visualize what the tools return.
+The SQL MCP server exposes one table per entity, and `read_records` does not perform SQL joins, so you follow a relationship by matching ids across reads and aggregates. Treat the SQL MCP tools as your required interface to the data. The container also ships Python (pandas, numpy, matplotlib) with notebook support, so you can merge, model, and visualize what the tools return.
 
 ## Missions
 
@@ -31,9 +31,8 @@ A strong entry is a journey, not a one-shot answer:
 
 - The overarching goal.
 - The agent and model.
-- The SQL MCP tools and other tools, with evidence of the calls.
 - The turn-by-turn path, including where it went wrong.
-- The artifact you built and an architecture diagram.
+- The artifact you built and with an optional architecture diagram.
 - Where the agent struggled.
 
 Submit one GitHub issue per entry using the submission form.

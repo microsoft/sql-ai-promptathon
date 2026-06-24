@@ -5,10 +5,9 @@ Welcome to the SQL AI Promptathon! This is a Codespaces-ready workspace for prac
 ## Quick Start
 
 1. Open this repository in a Codespace.
-2. Wait for the Codespace to finish opening. It is preconfigured for the Promptathon.
-3. Open Copilot Chat and switch to agent mode.
-4. Ask Copilot to discover the available SQL tools and database entities.
-5. Work through the challenges and collect prompts, tool calls, and results for your submission.
+1. Wait for the Codespace to finish opening. It is preconfigured for the Promptathon.
+1. Open Copilot Chat and switch to agent mode.
+1. Work through the challenges and collect prompts, and results for your submission.
 
 ## Missions
 
@@ -22,7 +21,7 @@ The Promptathon is a multi-turn experience with an AI agent, not a single prompt
 ## What Participants Will Do
 
 - Set one overarching goal and pursue it with the agent across several turns.
-- Ask Copilot to discover the SQL MCP tools and work against the live database.
+- Ask Copilot to work against the live database.
 - Build a real artifact: a notebook, a tool, a model, a report, or a custom MCP tool.
 - Use sales, customer, employee, support, and document data, including vector search.
 - Show the journey, including the dead ends and the corrections, not just the result.
@@ -37,28 +36,6 @@ The Promptathon is a multi-turn experience with an AI agent, not a single prompt
 ## Submission Guidance
 
 Submissions are accepted as GitHub issues in this repository. Create a Promptathon submission issue and complete each field so the goal, process, evidence, and impact are clear.
-
-Use this format:
-
-```markdown
-## Mission/open goal
-
-## Agent and model
-
-## Tools used with SQL MCP evidence
-
-## Turn-by-turn journey
-
-## Screenshots/links
-
-## Optional architecture diagram
-
-## Outcome/value
-
-## Where the agent struggled
-
-## Bonus work
-```
 
 ## Database Guide
 
