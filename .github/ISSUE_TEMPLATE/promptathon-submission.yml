@@ -1,0 +1,95 @@
+name: Promptathon submission
+description: Submit your Promptathon work as a GitHub Issue.
+title: "[Submission]: "
+labels:
+  - promptathon-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your Promptathon work. Complete each section so reviewers can understand the goal, process, evidence, and impact of your solution.
+  - type: textarea
+    id: mission-open-goal
+    attributes:
+      label: Mission/open goal
+      description: What mission did you choose, or what open-ended goal did you set for the agent?
+      placeholder: Describe the problem, scenario, dataset, or business question you asked the agent to solve.
+    validations:
+      required: true
+  - type: input
+    id: agent-and-model
+    attributes:
+      label: Agent and model
+      description: Which agent, assistant, or workflow did you use, and which model powered it?
+      placeholder: "Example: GitHub Copilot coding agent with GPT-5.4"
+    validations:
+      required: true
+  - type: textarea
+    id: tools-sql-mcp-evidence
+    attributes:
+      label: Tools used with SQL MCP evidence
+      description: List the tools used and include evidence that SQL MCP was part of the workflow.
+      placeholder: |
+        Tools used:
+        - SQL MCP server:
+        - GitHub Copilot:
+        - Other tools:
+
+        SQL MCP evidence:
+        - Commands, queries, logs, screenshots, or links that show SQL MCP usage.
+    validations:
+      required: true
+  - type: textarea
+    id: turn-by-turn-journey
+    attributes:
+      label: Turn-by-turn journey
+      description: Summarize the important prompts, agent actions, SQL interactions, decisions, and iterations.
+      placeholder: |
+        1. Prompt:
+           Agent response or action:
+           Result:
+        2. Prompt:
+           Agent response or action:
+           Result:
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots-links
+    attributes:
+      label: Screenshots/links
+      description: Add screenshots, recordings, repository links, dashboard links, query output links, or other supporting materials.
+      placeholder: Paste links or drag screenshots into this field.
+    validations:
+      required: true
+  - type: textarea
+    id: architecture-diagram
+    attributes:
+      label: Optional architecture diagram
+      description: Optional. Add a diagram or link that explains the system, data flow, agent workflow, or SQL MCP integration.
+      placeholder: Paste a diagram image, Mermaid diagram, Excalidraw link, or architecture notes.
+    validations:
+      required: false
+  - type: textarea
+    id: outcome-value
+    attributes:
+      label: Outcome/value
+      description: What did the agent produce, and why is it useful?
+      placeholder: Describe the final result, user value, business value, technical value, or measurable improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: agent-struggled
+    attributes:
+      label: Where the agent struggled
+      description: Describe failures, wrong turns, missing context, SQL issues, tool issues, or places where human guidance helped.
+      placeholder: Share what did not work at first and how you corrected course.
+    validations:
+      required: true
+  - type: textarea
+    id: bonus-work
+    attributes:
+      label: Bonus work
+      description: Optional. Share extra polish, automation, tests, documentation, demos, or improvements beyond the core submission.
+      placeholder: Describe any additional work you completed.
+    validations:
+      required: false
