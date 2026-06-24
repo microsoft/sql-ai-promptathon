@@ -20,9 +20,9 @@ The SQL MCP server exposes one table per entity, and `read_records` does not per
 
 | Mission | You play | The deliverable |
 | --- | --- | --- |
-| [Principal Data Engineer](data-engineer.md) | The owner of data trust | A data-quality and reconciliation check |
+| [Principal Data Engineer](data-engineer.md) | The Support Intelligence mart builder | A reusable sales-and-support risk scorecard |
 | [Principal Data Scientist](data-scientist.md) | The voice-of-customer lead | A semantic system with an evaluation |
-| [Principal Data Analyst](data-analyst.md) | The business-review author | A segmented, stakeholder-ready review |
+| [Principal Data Analyst](data-analyst.md) | The product-quality investigator | An evidence-backed product-quality risk brief |
 | [Bring your own](open-mission.md) | Yourself | A deliverable you define, on the Zava data or your own |
 
 ## What a submission shows

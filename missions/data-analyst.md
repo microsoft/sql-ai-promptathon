@@ -1,43 +1,69 @@
-# Mission: A day as Zava's Principal Data Analyst
+# Mission: Find Zava's Hidden Product-Quality Crisis
 
-## The situation
+## Background
 
-It is the start of the month, and leadership wants the business review for Zava's latest period. The previous version overstated online performance and missed that a tiny number of business orders moved most of the revenue. You have been asked to deliver a review the leadership team can actually decide on, with the caveats made explicit rather than buried.
+Zava's leadership team believes a product-quality issue is hiding in plain sight. Revenue reports still look healthy, but support teams are seeing scattered complaints across tickets, chats, and reviews. The concern is that one product, category, channel, or customer segment is creating outsized dissatisfaction before it becomes obvious in top-level dashboards.
 
-## Your mission
+Your job is to investigate the SQL Server 2025 `PromptathonDb` database and identify the strongest evidence-backed risk cluster.
 
-Produce a stakeholder-ready business review of Zava's month. Pull the numbers through the SQL MCP tools, segment them honestly, visualize the story, and end with recommendations. The hard part is not the totals. It is not getting fooled by them.
+## Objective
 
-## What you'll work through
+Determine which **product or product category** Zava should prioritize for immediate intervention because it combines:
 
-This is an analysis with judgment, not a single aggregate:
+- meaningful sales impact,
+- elevated support burden,
+- low customer satisfaction,
+- recurring complaint themes,
+- and similar negative documents found through vector search.
 
-- The headline totals are the trap, not the answer. A handful of orders can move the whole number, so decide what to separate, and justify it, before you report a total.
-- Coverage is uneven. Some metrics describe only a slice of customers or orders, and a careful reader will ask which slice. Name it.
-- The product story changes depending on whether you count units or money, so do not let one stand in for the other.
-- A finding should survive a robustness check. Re-run your headline with one segment removed, for example excluding business orders or excluding unattributed orders, and report what moved.
+## Required approach
 
-Move from "here is a number" to "here is the number, the segment it applies to, and the caveat a careful reader would demand."
+Use the SQL MCP tools to investigate across these entities:
 
-## Tools you'll lean on
+- `SalesOrders`
+- `SalesOrderLines`
+- `SupportTickets`
+- `SupportChats`
+- `Docs`
+- `Products`
+- `Customers`
+- `Employees`
+- `find_similar_docs_by_doc_id`
 
-- SQL MCP tools to aggregate and segment, one table per call with no joins.
-- Python in the container (pandas and matplotlib) to build the visuals and the narrative.
-- A notebook or a short report as the durable artifact.
+You must not rely on a single metric. A valid answer needs both quantitative and qualitative evidence.
 
-## What good looks like
+## Tasks
 
-- A clear business narrative: what happened, for whom, and what to do about it.
-- Segmented evidence that does not let business orders or unattributed orders distort the story.
-- Visuals a leadership audience could read in a minute.
-- An explicit caveats section, and an honest note on where the agent's first answer was misleading.
+1. Identify product categories and products with meaningful revenue and quantity sold.
+2. Compare those against support ticket volume, priority, status, and satisfaction score.
+3. Parse `SupportChats.MessagesJson` to find recurring complaint themes.
+4. Analyze `Docs` rows from reviews and support chats for negative patterns.
+5. Select one representative negative document and run vector similarity search using `find_similar_docs_by_doc_id`.
+6. Determine whether similar complaints cluster around the same SKU, product, category, order type, channel, customer segment, country, language, or B2B client.
+7. Recommend one concrete business action.
 
-## Submission checklist
+## Final answer format
 
-- [ ] The overarching goal you set
-- [ ] The agent and model you used
-- [ ] The SQL MCP tools, with evidence of the calls
-- [ ] The turn-by-turn journey, including dead ends and corrections
-- [ ] The artifact (a notebook or report with visuals)
-- [ ] An architecture or data-flow diagram
-- [ ] The recommendations and the caveats behind them
+Return a concise executive brief with:
+
+1. **Risk cluster**
+   - Product/category
+   - Order type and channel
+   - Customer segment or B2B client pattern
+
+2. **Evidence**
+   - Revenue and quantity sold
+   - Support ticket count
+   - Average satisfaction score
+   - Priority/status breakdown
+   - Review/support document count
+   - Vector similarity findings
+
+3. **Complaint themes**
+   - Include 3-5 short excerpts from chats or docs.
+
+4. **Recommendation**
+   - State the action Zava should take first and why.
+
+5. **Confidence and limitations**
+   - Explain how confident you are and what data gaps remain.

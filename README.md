@@ -14,9 +14,9 @@ Welcome to the SQL AI Promptathon! This is a Codespaces-ready workspace for prac
 
 The Promptathon is a multi-turn experience with an AI agent, not a single prompt. Each mission puts you in the role of a principal on Zava's data team and asks you to build something real with Copilot agent mode and the SQL MCP tools. Start in [`missions/`](missions/):
 
-1. [Principal Data Engineer](missions/data-engineer.md): assess and harden the trust in Zava's data.
+1. [Principal Data Engineer](missions/data-engineer.md): build a reusable Support Intelligence data mart that scores product and support risk.
 2. [Principal Data Scientist](missions/data-scientist.md): build and evaluate a semantic voice-of-customer system.
-3. [Principal Data Analyst](missions/data-analyst.md): deliver a segmented, stakeholder-ready business review.
+3. [Principal Data Analyst](missions/data-analyst.md): find the hidden product-quality crisis where sales, support, satisfaction, and reviews converge.
 4. [Bring your own](missions/open-mission.md): define and build your own, on the Zava data or your own database.
 
 ## What Participants Will Do

@@ -17,26 +17,11 @@ body:
     validations:
       required: true
   - type: input
-    id: agent-and-model
+    id: harness-and-model
     attributes:
-      label: Agent and model
-      description: Which agent, assistant, or workflow did you use, and which model powered it?
-      placeholder: "Example: GitHub Copilot coding agent with GPT-5.4"
-    validations:
-      required: true
-  - type: textarea
-    id: tools-sql-mcp-evidence
-    attributes:
-      label: Tools used with SQL MCP evidence
-      description: List the tools used and include evidence that SQL MCP was part of the workflow.
-      placeholder: |
-        Tools used:
-        - SQL MCP server:
-        - GitHub Copilot:
-        - Other tools:
-
-        SQL MCP evidence:
-        - Commands, queries, logs, screenshots, or links that show SQL MCP usage.
+      label: Harness and model
+      description: Which harness did you use, and which model powered it?
+      placeholder: "Example: GitHub Copilot with GPT-5.5"
     validations:
       required: true
   - type: textarea
@@ -53,43 +38,14 @@ body:
            Result:
     validations:
       required: true
-  - type: textarea
-    id: screenshots-links
+  - type: checkboxes
+    id: completion
     attributes:
-      label: Screenshots/links
-      description: Add screenshots, recordings, repository links, dashboard links, query output links, or other supporting materials.
-      placeholder: Paste links or drag screenshots into this field.
-    validations:
-      required: true
-  - type: textarea
-    id: architecture-diagram
-    attributes:
-      label: Optional architecture diagram
-      description: Optional. Add a diagram or link that explains the system, data flow, agent workflow, or SQL MCP integration.
-      placeholder: Paste a diagram image, Mermaid diagram, Excalidraw link, or architecture notes.
-    validations:
-      required: false
-  - type: textarea
-    id: outcome-value
-    attributes:
-      label: Outcome/value
-      description: What did the agent produce, and why is it useful?
-      placeholder: Describe the final result, user value, business value, technical value, or measurable improvement.
-    validations:
-      required: true
-  - type: textarea
-    id: agent-struggled
-    attributes:
-      label: Where the agent struggled
-      description: Describe failures, wrong turns, missing context, SQL issues, tool issues, or places where human guidance helped.
-      placeholder: Share what did not work at first and how you corrected course.
-    validations:
-      required: true
-  - type: textarea
-    id: bonus-work
-    attributes:
-      label: Bonus work
-      description: Optional. Share extra polish, automation, tests, documentation, demos, or improvements beyond the core submission.
-      placeholder: Describe any additional work you completed.
-    validations:
-      required: false
+      label: Completion
+      description: Did the agent complete the mission or open-ended goal?
+      options:
+        - label: Yes, the agent completed the mission or goal.
+          value: yes
+        - label: No, the agent did not complete the mission or goal.
+          value: no
+    

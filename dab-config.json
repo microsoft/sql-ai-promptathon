@@ -185,7 +185,9 @@
         { "name": "AssignedToDisplayName", "description": "Assigned support employee.", "primary-key": false },
         { "name": "Status", "description": "Ticket status.", "primary-key": false },
         { "name": "ResolutionTimeHours", "description": "Resolution time in hours.", "primary-key": false },
-        { "name": "SatisfactionScore", "description": "Customer satisfaction score when present.", "primary-key": false }
+        { "name": "SatisfactionScore", "description": "Customer satisfaction score when present.", "primary-key": false },
+        { "name": "RelatedSKU", "description": "Related product SKU when the ticket concerns a specific product.", "primary-key": false },
+        { "name": "RelatedOrderId", "description": "Related sales order identifier when the ticket concerns a specific order.", "primary-key": false }
       ],
       "graphql": { "enabled": true, "type": { "singular": "SupportTicket", "plural": "SupportTickets" } },
       "rest": { "enabled": true },

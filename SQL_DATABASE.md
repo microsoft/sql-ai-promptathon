@@ -42,7 +42,7 @@ flowchart TB
 
     subgraph Support["Support tables"]
         direction LR
-        SupportTickets["SupportTickets<br/><b>PK</b> TicketId<br/><b>FK</b> CustomerId<br/><b>FK</b> AssignedToEmployeeId<br/>Category<br/>Priority<br/>SatisfactionScore"]
+        SupportTickets["SupportTickets<br/><b>PK</b> TicketId<br/><b>FK</b> CustomerId<br/><b>FK</b> AssignedToEmployeeId<br/>Category<br/>Priority<br/>SatisfactionScore<br/>RelatedSKU<br/>RelatedOrderId"]
         SupportChats["SupportChats<br/><b>PK</b> TranscriptId<br/><b>FK</b> TicketId<br/><b>FK</b> CustomerId<br/><b>FK</b> AgentEmployeeId<br/>Scenario<br/>MessagesJson"]
     end
 
@@ -58,6 +58,8 @@ flowchart TB
 
     SupportTickets -->|"CustomerId"| Customers
     SupportTickets -->|"AssignedToEmployeeId"| Employees
+    SupportTickets -.->|"RelatedSKU"| Products
+    SupportTickets -.->|"RelatedOrderId"| SalesOrders
     SupportChats -->|"TicketId"| SupportTickets
     SupportChats -->|"CustomerId"| Customers
     SupportChats -->|"AgentEmployeeId"| Employees
@@ -73,7 +75,7 @@ Relationship notes:
 - `SalesOrders.CustomerId` can be null for guest checkout and in-store walk-ins.
 - `SalesOrders.OrderType` separates B2C and B2B orders.
 - `SalesOrderLines` carries product enrichment so agents do not need joins for common product questions.
-- `SupportTickets` contains the case metadata.
+- `SupportTickets` contains the case metadata, and links to a product through `RelatedSKU` and to an order through `RelatedOrderId` when the case concerns a specific product or order. Both can be null for general cases such as billing or order-status questions.
 - `SupportChats` contains the full conversation in `MessagesJson`.
 - `Docs` contains text from reviews and support chats.
 - `Docs.Embedding` is a precomputed `VECTOR(1536)`.
@@ -178,6 +180,8 @@ Important fields:
 | `AssignedToDisplayName` | Assigned employee display name. |
 | `Status` | Ticket status. |
 | `SatisfactionScore` | Customer satisfaction score when present. |
+| `RelatedSKU` | Related product SKU when the ticket concerns a specific product. |
+| `RelatedOrderId` | Related sales order identifier when the ticket concerns a specific order. |
 
 ### SupportChats
 

@@ -1,43 +1,79 @@
-# Mission: A day as Zava's Principal Data Engineer
+# Mission: Build Zava's Support Intelligence Data Mart
 
-## The situation
+## Background
 
-You own the Zava analytics data. This morning an analyst flagged that two dashboards disagree on revenue, and a support lead complained that half the complaints cannot be traced to an order. Leadership is about to make decisions on this data, and nobody is sure how much of it can be trusted.
+Zava's analysts are struggling because sales, support tickets, chat transcripts, reviews, and vector-search results are spread across multiple tables. Leadership wants a reusable notebook that turns the raw `PromptathonDb` database into a clean, analyst-ready dataset for investigating product quality and customer support risk.
 
-## Your mission
+You are the data engineer assigned to build that notebook.
 
-Build a data-quality and trust assessment of the Zava database, and turn it into something reusable. Profile the data through the SQL MCP tools, prove the problems with evidence, and deliver a check you could run again next month, not a one-time answer.
+## Objective
 
-## What you'll work through
+Create a notebook-driven pipeline that extracts, cleans, joins, validates, and scores Zava's sales/support data into a reusable **Support Intelligence Mart**.
 
-This is not a single query. Expect to iterate with the agent and to chase a few dead ends:
+The final notebook should let an analyst quickly answer:
 
-- Decide what trustworthy means here, then test it. Where can a metric be quietly wrong, and would that wrongness change a decision?
-- Pull the tables you need through the SQL MCP tools and merge them in Python, since each read is one table with no joins. The hard part is not the merge. It is judging which defects matter and quantifying their reach.
-- Prove each claim. Move from "the agent noticed something" to "here is the query, the row count, and the decision it would change."
-- Build for next month, not just today. Your check should catch defects you have not seen yet, not only the ones you found.
+> Which products, categories, customers, clients, or channels show the strongest signals of revenue risk caused by support issues?
 
-Treat the obvious first answer with suspicion. The defects worth reporting are the ones a dashboard would never surface.
+## Required notebook workflow
 
-## Tools you'll lean on
+The notebook must run end-to-end and include these sections:
 
-- SQL MCP tools to discover, profile, and pull each entity, one table per call with no joins.
-- Python in the container (pandas) to merge those results and script the quality checks.
-- A notebook or script as the durable, rerunnable artifact.
+1. **Database discovery**
+   - Inspect available entities and key columns.
+   - Confirm relationships between `SalesOrders`, `SalesOrderLines`, `SupportTickets`, `SupportChats`, `Docs`, `Products`, `Customers`, and `Employees`.
 
-## What good looks like
+2. **Data quality checks**
+   - Count null keys, duplicate IDs, orphaned records, missing satisfaction scores, missing customer IDs, and malformed JSON.
+   - Specifically handle `SalesOrders.CustomerId` being null for guests and walk-ins.
+   - Produce a short data quality summary table.
 
-- A data-quality report: each issue named, quantified, and tied to a decision it would change.
-- A rerunnable check (a parameterized notebook or script, or a proposed view or stored procedure) that regenerates the assessment from the current data, not a one-time output.
-- An architecture or data-flow sketch of how the checks fit the pipeline.
-- An honest account of where the agent went wrong, what you corrected, and what is still uncertain.
+3. **Sales fact engineering**
+   - Build a clean sales fact dataset at order-line level.
+   - Include order type, channel, customer/client name, product, category, quantity, line total, and total order amount.
+   - Separate B2C, B2B, guest, and retail walk-in behavior.
 
-## Submission checklist
+4. **Support fact engineering**
+   - Build a clean support fact dataset at ticket level.
+   - Include ticket category, priority, status, satisfaction score, assigned employee, customer/client context, and transcript metadata.
 
-- [ ] The overarching goal you set
-- [ ] The agent and model you used
-- [ ] The SQL MCP tools and other tools, with evidence of the calls
-- [ ] The turn-by-turn journey, including dead ends and corrections
-- [ ] The artifact (notebook, script, or proposed view or procedure)
-- [ ] An architecture or data-flow diagram
-- [ ] What you would harden next
+5. **Chat transcript parsing**
+   - Parse `SupportChats.MessagesJson`.
+   - Extract message count, customer messages, agent messages, keywords, complaint phrases, and resolution indicators.
+   - Create a flattened transcript table or view inside the notebook.
+
+6. **Document enrichment**
+   - Use `Docs` to classify documents by `SourceType`, rating tags, scenario tags, SKU tags, language tags, and resolution tags.
+   - Link documents back to related customers, orders, or tickets where possible.
+
+7. **Vector similarity feature**
+   - Select several negative or high-risk `Docs` rows.
+   - Run `find_similar_docs_by_doc_id`.
+   - Convert similarity results into features such as similar complaint count, repeated SKU count, repeated scenario count, and similarity cluster strength.
+
+8. **Risk scoring model**
+   - Create a transparent engineering score, not a black-box ML model.
+   - Combine:
+     - revenue,
+     - quantity sold,
+     - ticket volume,
+     - priority severity,
+     - unresolved/open ticket count,
+     - low satisfaction,
+     - negative document count,
+     - vector-similar complaint density.
+   - Output a ranked risk table by product/category/channel/customer segment.
+
+## Final deliverable
+
+The notebook should produce:
+
+1. A clean **sales-support analytical mart**.
+2. A **data quality report**.
+3. A parsed **support chat feature table**.
+4. A **vector similarity feature table**.
+5. A ranked **product/support risk scorecard**.
+6. A short markdown executive summary explaining the top 3 risk clusters.
+
+## Difficulty requirement
+
+This should be hard because the engineer must handle relational joins, null customer identities, B2C vs B2B logic, JSON parsing, document tagging, vector-search outputs, feature engineering, and reproducible notebook structure, not just write one SQL query.
