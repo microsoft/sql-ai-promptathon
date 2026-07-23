@@ -1,0 +1,2 @@
+Msg 102, Level 15, State 1, Server 72b487e0b380, Line 1
+Incorrect syntax near '.'.
